@@ -16,3 +16,11 @@ Comparison read 2026-12-28 UTC using exact README blobs at pinned commits. Origi
 - [Private content-research handoff inventory, 902fd65](https://github.com/tatesocha/content-research-playbook/blob/902fd6505922020d222dca7d6bb2b8ca2dc85265/templates/marketing-distinctiveness.md), verified blob b5728e84e51a3f59e8825f388bf1ad379338fe35. Owns authorized private editorial handoff, without another discovery ledger.
 
 These are the current handoff pins, not the historical comparison inputs above. Reuse the original evidence record; do not copy records or confidential customer details into this playbook.
+
+## Targeted learning references (December 2026; no copied coursework)
+
+- [Causal Judge Evaluation](https://arxiv.org/abs/2512.11150) and [τ-bench](https://arxiv.org/abs/2406.12045): evaluator calibration and repeated-trial reliability, research contexts not product performance claims.
+- [Hamel Husain: error analysis](https://hamel.dev/blog/posts/evals-faq/why-is-error-analysis-so-important-in-llm-evals-and-how-is-it-performed.html), [Anthropic: agent evals](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), [OpenAI: evaluation practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices): link to existing engineering evaluation and error review; no vendor method copied.
+- [Stanford CS336 lecture 10 source](https://github.com/stanford-cs336/lectures/blob/main/lecture_10.py), [Full Stack Data Lab query planning](https://fsdatalab.github.io/quail/docs/contributing/query-planning): conceptual inference and query economics, not procurement or new stack.
+- [Microsoft HAX Playbook](https://www.microsoft.com/en-us/haxtoolkit/playbook/), [Google PAIR mental models](https://pair.withgoogle.com/guidebook-v2/chapter/mental-models/), [Product Talk assumption tests](https://www.producttalk.org/discovering-solutions/): route comprehension exercises to existing PM and design, not duplicate visual standards.
+- [Maven judge calibration agenda](https://maven.com/p/ed75d8), [classification cost agenda](https://maven.com/p/35471f), [prototyping/elicitation agenda](https://maven.com/p/797bf7): public lesson agendas only; recordings not watched or registered. These are inspiration for original examples, not empirical endorsements.

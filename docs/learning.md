@@ -13,3 +13,7 @@ Read the original documentation and one relevant issue/release before adopting a
 | [MCP specification](https://modelcontextprotocol.io/) | Draw client/server/tool boundaries; distinguish permission, action and outcome; use local non-sensitive thought experiment. |
 
 Weekly light review: select one case, state the original question, predict failure, measure or reason through a bounded example and record one learning in your private learning hub. Read new upstream releases only if they challenge an actual assumption.
+
+## Targeted exercises after the December 2026 course review
+
+Use [the synthetic quality exercise](../examples/quality-worked-case.md) to learn the incremental gates; tie mistakes to the existing capability-gap radar and route confirmed regressions to engineering. Start with one diagnostic: open-code the first failed causal step, distinguish independent failures from downstream effects, recode a held-out sample, and select the smallest confirmed intervention. Compare bounded outcome quality, economic cost, p95 end-to-end and repeat reliability, never merely token speed or uncalibrated judge scores. Validate mental-model comprehension by observing the next-safe-action answer on held/stale/rejected states. All data in examples are fictional; use actual data only in approved records.

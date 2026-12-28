@@ -30,3 +30,5 @@ python3 -I scripts/decision_gate.py examples/positive.json --expected-plan-sha25
 ```
 
 The last example uses synthetic evidence and returns a **simulated** disposition. It cannot grant authority. No source company data is included. Store real records only in approved private project stores; reference them by scoped ID, not raw confidential content. Never copy a private record into a reusable repository. The public-facing design and engineering playbooks retain their own authority.
+
+Optional quality evidence for calibrated judges, repeated-run reliability, settled outcome economics and user comprehension uses the same CLI gate with a separately frozen plan. Read the [worked synthetic exercise](examples/quality-worked-case.md). It never substitutes for independent acceptance or real proof.
