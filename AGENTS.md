@@ -8,4 +8,6 @@ Separate observations, inference, assumptions and unknowns. Evidence must refer 
 - [Engineering playbook](https://github.com/tatesocha/engineering-playbook) owns technical delivery, regression, independent verification, real rollout, CI and release gates.
 - [Content and research](https://github.com/tatesocha/content-research-playbook) owns source claims, market/peer research and publication, not customer consent.
 
+For material buyer-facing marketing after discovery, follow the [pinned SPICED transfer in buyer evidence](skills/buyer-evidence/SKILL.md) using the existing authorized private record, never a second ledger. See [current handoff references](docs/references.md#current-canonical-spiced-handoff-separate-from-comparison-snapshots).
+
 Decision evidence is separate from execution authorization. A simulated case, passed local check, generated proposal or accepted spec does not authorize external actions, spend, data collection, customer communication, production changes or release. No customer data in this repo. Don't persist secrets. Record the outcome, unknowns, owner and exact next action in the existing private record. No parallel to-do lists.
