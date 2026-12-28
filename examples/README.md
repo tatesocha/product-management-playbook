@@ -1,0 +1,3 @@
+All receipt files are synthetic and immutable fixtures. The positive scenario is a fictional facilities work order with an independently recorded closure; no real customer, model or source was accessed. Frozen plan digest is stored separately; negative cases reuse it. The offline validator never creates or changes a customer outcome or authorizes an action. Stage-level check rows model required proof after each workflow; capability radar runs when process gaps emerge, independently of the product's outcome decision.
+
+Read the ten-stage [worked case](worked-case.md) before interpreting the CLI receipt.
