@@ -51,10 +51,148 @@ def unique_json(pairs):
         obj[key] = value
     return obj
 
+def boolean(value, label):
+    need(type(value) is bool, f"{label}: expected boolean")
+
+QUALITY = {"calibration", "reliability", "economics", "comprehension"}
+
+def unique_ids(values, label):
+    need(type(values) is list and bool(values), f"{label}: expected nonempty list")
+    ids = [ident(x, label) for x in values]
+    need(len(ids) == len(set(ids)), f"{label}: duplicates")
+    return set(ids)
+
+def quality_assess(plan, record, expected, start, end, decision_day, source_ids):
+    """Opt-in quality proof; legacy receipts remain byte-compatible."""
+    contract = plan["quality_contract"]
+    evidence = record["quality_evidence"]
+    need(type(contract) is dict and bool(contract) and set(contract) <= QUALITY,
+         "quality contract: unknown or empty requirements")
+    need(type(evidence) is dict and set(evidence) == set(contract), "quality evidence coverage mismatch")
+    holds, metrics = [], {}
+    for key, requirement in contract.items():
+        q = evidence[key]
+        keys(q, "work_id revision plan_sha256 mode reviewer observed_at source_id data", key)
+        for k in ("work_id", "revision", "reviewer"):
+            need(q[k] == plan[k], f"{key}: {k} mismatch")
+        need(q["plan_sha256"] == expected and q["mode"] == record["mode"],
+             f"{key}: plan digest or mode mismatch")
+        source = ident(q["source_id"], key + " source")
+        need(source not in source_ids, "quality evidence source reused")
+        source_ids.add(source)
+        if not start <= day(q["observed_at"], key + " date") <= min(end, decision_day):
+            holds.append(key + ": evidence out of window")
+        data = q["data"]
+        if key == "calibration":
+            keys(requirement, "minimum_per_class minimum_critical_holdout max_false_accept max_false_reject", key)
+            integer(requirement["minimum_per_class"], "minimum_per_class", 1)
+            integer(requirement["minimum_critical_holdout"], "minimum_critical_holdout", 1)
+            for k in ("max_false_accept", "max_false_reject"):
+                fraction(requirement[k], k)
+            need(type(data) is list, "calibration data must be list")
+            ids, counts = set(), {(split, truth): 0 for split in ("CALIBRATION", "HOLDOUT") for truth in (True, False)}
+            fa = fr = critical = critical_n = 0
+            for row in data:
+                keys(row, "case_id split human_accept judge_accept critical_failure", "calibration row")
+                i = ident(row["case_id"], "calibration case")
+                need(i not in ids, "calibration case reused across split or duplicated")
+                ids.add(i)
+                need(row["split"] in ("CALIBRATION", "HOLDOUT"), "invalid calibration split")
+                for f in ("human_accept", "judge_accept", "critical_failure"):
+                    boolean(row[f], f)
+                need(not (row["critical_failure"] and row["human_accept"]), "critical failure cannot be human-accepted as valid")
+                counts[(row["split"], row["human_accept"])] += 1
+                if row["split"] == "HOLDOUT":
+                    fa += int(not row["human_accept"] and row["judge_accept"])
+                    fr += int(row["human_accept"] and not row["judge_accept"])
+                    critical_n += int(row["critical_failure"])
+                    critical += int(row["critical_failure"] and row["judge_accept"])
+            nneg, npos = counts[("HOLDOUT", False)], counts[("HOLDOUT", True)]
+            far, frr = fa / nneg if nneg else None, fr / npos if npos else None
+            if min(counts.values()) < requirement["minimum_per_class"] or critical_n < requirement["minimum_critical_holdout"]:
+                holds.append(key + ": insufficient independent class coverage")
+            if far is None or far > requirement["max_false_accept"] or frr is None or frr > requirement["max_false_reject"] or critical:
+                holds.append(key + ": judge error guardrail not established")
+            metrics[key] = {"holdout_false_accept": fa, "holdout_negative": nneg,
+                            "holdout_false_reject": fr, "holdout_positive": npos,
+                            "critical_false_accept": critical, "critical_holdout": critical_n,
+                            "false_accept_rate": far, "false_reject_rate": frr}
+        elif key == "reliability":
+            keys(requirement, "case_ids k minimum_mean minimum_all_k", key)
+            ids = unique_ids(requirement["case_ids"], "reliability cases")
+            integer(requirement["k"], "k", 2)
+            for k in ("minimum_mean", "minimum_all_k"):
+                fraction(requirement[k], k)
+            need(type(data) is list, "reliability must be list")
+            seen, totals, passes = set(), {i:0 for i in ids}, {i:0 for i in ids}
+            for row in data:
+                keys(row, "case_id trial status", "trial")
+                i = ident(row["case_id"], "trial case"); integer(row["trial"], "trial index", 1)
+                need(i in ids and row["trial"] <= requirement["k"] and (i,row["trial"]) not in seen,
+                     "unexpected or duplicate trial")
+                need(row["status"] in ("PASS", "HOLD", "FAIL"), "unknown trial status")
+                seen.add((i,row["trial"])); totals[i]+=1; passes[i]+=int(row["status"]=="PASS")
+            required = len(ids)*requirement["k"]; n_pass = sum(passes.values())
+            all_pass = sum(v==requirement["k"] for v in passes.values())
+            mean, all_k = n_pass/required, all_pass/len(ids)
+            if len(seen) != required:
+                holds.append(key + ": missing planned trials")
+            if mean < requirement["minimum_mean"] or all_k < requirement["minimum_all_k"]:
+                holds.append(key + ": minimum repeated-run reliability not established")
+            metrics[key] = {"passed_trials": n_pass, "planned_trials": required, "observed_trials": len(seen),
+                            "mean_pass_rate": mean, "all_k_passed_tasks": all_pass,
+                            "planned_tasks": len(ids), "all_k_rate": all_k}
+        elif key == "economics":
+            keys(requirement, "max_cost_per_accepted_cents max_p95_ms", key)
+            for k in requirement:
+                integer(requirement[k], k, 1)
+            keys(data, "costs_cents latency_ms", key)
+            costs = data["costs_cents"]; keys(costs, "attempts fallback human_review rework integration_support other", "costs")
+            for k,v in costs.items():
+                integer(v, k)
+            eligible, accepted = record["measurement"]["eligible"], record["measurement"]["accepted"]
+            lat = data["latency_ms"]
+            need(type(lat) is list and len(lat) == eligible, "latency denominator mismatch")
+            for v in lat:
+                if v is not None:
+                    integer(v, "latency")
+            p95 = sorted(lat)[(95*len(lat)+99)//100-1] if lat and all(v is not None for v in lat) else None
+            total = sum(costs.values())
+            if not accepted or total > accepted*requirement["max_cost_per_accepted_cents"]:
+                holds.append(key + ": cost per verified accepted outcome not established")
+            if p95 is None or p95 > requirement["max_p95_ms"]:
+                holds.append(key + ": end-to-end p95 not established")
+            metrics[key] = {"total_cost_cents":total,"accepted":accepted,"eligible":eligible,
+                            "cost_per_accepted_cents":total/accepted if accepted else None,"p95_ms":p95}
+        elif key == "comprehension":
+            keys(requirement, "case_ids minimum_correct", key)
+            ids = unique_ids(requirement["case_ids"], "comprehension cases")
+            fraction(requirement["minimum_correct"], "minimum correct")
+            need(type(data) is list, "comprehension data must be list")
+            seen, correct, unsafe = set(), 0, 0
+            for row in data:
+                keys(row, "case_id correct unsafe_next_action", "comprehension row")
+                i=ident(row["case_id"], "comprehension case")
+                need(i in ids and i not in seen, "unexpected or duplicated comprehension case")
+                seen.add(i)
+                boolean(row["correct"], "correct"); boolean(row["unsafe_next_action"], "unsafe_next_action")
+                need(not (row["correct"] and row["unsafe_next_action"]), "unsafe answer cannot be labeled correct")
+                correct+=int(row["correct"]); unsafe+=int(row["unsafe_next_action"])
+            rate=correct/len(ids)
+            if seen != ids:
+                holds.append(key + ": missing planned comprehension observations")
+            if rate < requirement["minimum_correct"] or unsafe:
+                holds.append(key + ": comprehension or safe-choice guardrail not established")
+            metrics[key]={"correct":correct,"planned_cases":len(ids),"observed_cases":len(seen),
+                          "unsafe":unsafe,"correct_rate":rate}
+    return holds, metrics
+
+
 def assess(record, expected):
-    keys(record, "plan plan_sha256 mode reviewer decision_owner decision decision_date checks measurement", "receipt")
+    quality = type(record) is dict and type(record.get("plan")) is dict and "quality_contract" in record["plan"]
+    keys(record, "plan plan_sha256 mode reviewer decision_owner decision decision_date checks measurement" + (" quality_evidence" if quality else ""), "receipt")
     plan = record["plan"]
-    keys(plan, "work_id revision metric unit cohort denominator window_start window_end valid_until minimum_n baseline target owner reviewer required_checks exclusions", "plan")
+    keys(plan, "work_id revision metric unit cohort denominator window_start window_end valid_until minimum_n baseline target owner reviewer required_checks exclusions" + (" quality_contract" if quality else ""), "plan")
     need(type(expected) is str and HEX.fullmatch(expected), "expected digest: invalid SHA256")
     need(digest(plan) == expected == record["plan_sha256"], "plan digest mismatch")
     for k in ("work_id", "revision", "metric", "cohort", "denominator", "owner", "reviewer"):
@@ -127,6 +265,10 @@ def assess(record, expected):
     observed = m["accepted"] / m["eligible"] if m["eligible"] else None
     if observed is None or observed < plan["target"]:
         holds.append("outcome target not established")
+    quality_metrics = {}
+    if quality:
+        quality_holds, quality_metrics = quality_assess(plan, record, expected, start, end, decision_day, set(observed_ids) | {source})
+        holds.extend(quality_holds)
     if record["decision"] == "HOLD":
         holds.append("named owner hold")
     if record["decision"] == "STOP":
@@ -141,10 +283,13 @@ def assess(record, expected):
             holds.append("stop decision lacks current contrary proof")
     else:
         decision = "HOLD" if holds else "SHIP"
-    return {"recommendation": ("SIMULATED_" if record["mode"] == "SYNTHETIC" else "RECOMMEND_") + decision,
+    result = {"recommendation": ("SIMULATED_" if record["mode"] == "SYNTHETIC" else "RECOMMEND_") + decision,
             "plan_sha256": expected, "observed_proportion": observed,
             "eligible": m["eligible"], "accepted": m["accepted"], "reasons": holds,
             "action": "NONE", "boundary": "structural consistency only; no evidence authenticity, model, customer or deployment verification"}
+    if quality:
+        result["quality_metrics"] = quality_metrics
+    return result
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)

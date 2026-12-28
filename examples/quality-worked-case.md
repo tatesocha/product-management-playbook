@@ -1,0 +1,18 @@
+# Original fictional quality-contract exercise
+
+The [positive example](quality-positive.json) supplements the prior fictional work-record scenario. No actual user, model, deployment, calibration, receipts, time or infrastructure spend observed. Each selected supplemental requirement is fixed by the plan digest before the fictional observations. Data illustrate arithmetic and coverage, not judge effectiveness.
+
+- **First-failure diagnosis:** in the fictional held workflow, note the first observed missing receipt; if a downstream UI says success, mark it as an effect rather than a second independent incident unless evidence indicates another defect. Check permission/revision issues as separately observed; keep UNKNOWN if source missing. Freeze taxonomy and recode a held-out sample before introducing automated labels. Engineering owns any actual regression.
+- **Calibration:** four calibration cases and four distinct holdout cases; each split includes two accepted and two rejected human labels. The single synthetic critical holdout must be rejected by the judge. A matching judge is illustrative, never owner acceptance. More cases and independently adjudicated labels are needed for credible error rates. Missing class, critical coverage or false accept -> HOLD. The [critical false-accept negative](quality-false-accept.json) demonstrates why pretty-but-invalid output cannot pass.
+- **Reliability:** three tasks, four same-task attempts each, eleven passes out of 12; two tasks pass every run. Mean per-trial 11/12 (91.7%); observed all-four task reliability 2/3 (66.7%). Not 91.7% raised to the fourth power: don't assume independence. Test the [missing-trial negative](quality-missing-trial.json).
+- **Cost and latency:** fictional expense amounts in cents total 330, including human review and rework; divide by the 18 independently verified accepted units, not attempted calls. Fictional 20 end-to-end latency measurements of 2200 ms yield nearest-rank p95 of 2200 ms. Zero accepted or unknown latency remains unestablished. The [over-cost negative](quality-over-cost.json) demonstrates how review cost can overwhelm cheap calls. This is a one-arm arithmetic gate; compare a frozen baseline and alternatives separately before claiming savings or Pareto improvement.
+- **Comprehension:** four fictional unaided state observations (verified/held/stale/rejected) with three correct and no unsafe next action. One wrong-but-safe answer is not the same as a proposed unauthorized action. The [unsafe answer negative](quality-unsafe-answer.json) holds even with otherwise passing quality. This is not real user evidence or authorization.
+- **Inference:** draw queue, retrieval, prefill, decode, recovery and independent outcome check on a timeline. Test selective, deterministic filtering without shrinking eligible scope or inspecting restricted data. No model/provider/GPU calls executed or requested.
+
+Replay using the independent [frozen quality plan hash](quality-positive.plan.sha256):
+
+```sh
+python3 -I scripts/decision_gate.py examples/quality-positive.json --expected-plan-sha256 "$(cat examples/quality-positive.plan.sha256)"
+```
+
+A synthetic recommendation can only express structural agreement on supplied hypothetical values, with action NONE. A successful judge check does not establish that the receiver authorized/accepted a real result. Have an authorized private record owner and independent reviewer verify actual source evidence before interpreting any transfer. Read [decision contract](../docs/decision-contract.md) for exact calculation, scope and exception semantics.

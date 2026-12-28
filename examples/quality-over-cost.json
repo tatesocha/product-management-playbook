@@ -1,0 +1,448 @@
+{
+  "plan": {
+    "work_id": "fictional-work-01",
+    "revision": "revision-03",
+    "metric": "verified-closure",
+    "unit": "proportion",
+    "cohort": "eligible-fictional-jobs",
+    "denominator": "all-eligible-jobs",
+    "window_start": "2026-12-20",
+    "window_end": "2026-12-26",
+    "valid_until": "2026-12-31",
+    "minimum_n": 20,
+    "baseline": 0.7,
+    "target": 0.85,
+    "owner": "fictional-operator",
+    "reviewer": "fictional-independent-reviewer",
+    "required_checks": [
+      {
+        "id": "check-buyer",
+        "stage": "buyer"
+      },
+      {
+        "id": "check-investment",
+        "stage": "investment"
+      },
+      {
+        "id": "check-experiment",
+        "stage": "experiment"
+      },
+      {
+        "id": "check-solution",
+        "stage": "solution"
+      },
+      {
+        "id": "check-contract",
+        "stage": "contract"
+      },
+      {
+        "id": "check-pilot",
+        "stage": "pilot"
+      },
+      {
+        "id": "check-measurement",
+        "stage": "measurement"
+      },
+      {
+        "id": "check-adoption",
+        "stage": "adoption"
+      },
+      {
+        "id": "check-engineering",
+        "stage": "engineering"
+      },
+      {
+        "id": "check-rights",
+        "stage": "rights"
+      }
+    ],
+    "exclusions": [
+      "nonbillable-example-fixed"
+    ],
+    "quality_contract": {
+      "calibration": {
+        "minimum_per_class": 2,
+        "minimum_critical_holdout": 1,
+        "max_false_accept": 0,
+        "max_false_reject": 0.5
+      },
+      "reliability": {
+        "case_ids": [
+          "task-a",
+          "task-b",
+          "task-c"
+        ],
+        "k": 4,
+        "minimum_mean": 0.9,
+        "minimum_all_k": 0.66
+      },
+      "economics": {
+        "max_cost_per_accepted_cents": 35,
+        "max_p95_ms": 3000
+      },
+      "comprehension": {
+        "case_ids": [
+          "verified",
+          "held",
+          "stale",
+          "rejected"
+        ],
+        "minimum_correct": 0.75
+      }
+    }
+  },
+  "plan_sha256": "f905f1013e2df89471ecd30f35ec09bf9f85f4023dd4c0987fde6089b7c59159",
+  "mode": "SYNTHETIC",
+  "reviewer": "fictional-independent-reviewer",
+  "decision_owner": "fictional-operator",
+  "decision": "AGREE",
+  "decision_date": "2026-12-27",
+  "checks": [
+    {
+      "id": "check-buyer",
+      "stage": "buyer",
+      "status": "PASS",
+      "work_id": "fictional-work-01",
+      "revision": "revision-03",
+      "plan_sha256": "f905f1013e2df89471ecd30f35ec09bf9f85f4023dd4c0987fde6089b7c59159",
+      "observed_at": "2026-12-26",
+      "evidence_id": "fictional-record-buyer",
+      "evidence_mode": "SYNTHETIC",
+      "reviewer": "fictional-independent-reviewer"
+    },
+    {
+      "id": "check-investment",
+      "stage": "investment",
+      "status": "PASS",
+      "work_id": "fictional-work-01",
+      "revision": "revision-03",
+      "plan_sha256": "f905f1013e2df89471ecd30f35ec09bf9f85f4023dd4c0987fde6089b7c59159",
+      "observed_at": "2026-12-26",
+      "evidence_id": "fictional-record-investment",
+      "evidence_mode": "SYNTHETIC",
+      "reviewer": "fictional-independent-reviewer"
+    },
+    {
+      "id": "check-experiment",
+      "stage": "experiment",
+      "status": "PASS",
+      "work_id": "fictional-work-01",
+      "revision": "revision-03",
+      "plan_sha256": "f905f1013e2df89471ecd30f35ec09bf9f85f4023dd4c0987fde6089b7c59159",
+      "observed_at": "2026-12-26",
+      "evidence_id": "fictional-record-experiment",
+      "evidence_mode": "SYNTHETIC",
+      "reviewer": "fictional-independent-reviewer"
+    },
+    {
+      "id": "check-solution",
+      "stage": "solution",
+      "status": "PASS",
+      "work_id": "fictional-work-01",
+      "revision": "revision-03",
+      "plan_sha256": "f905f1013e2df89471ecd30f35ec09bf9f85f4023dd4c0987fde6089b7c59159",
+      "observed_at": "2026-12-26",
+      "evidence_id": "fictional-record-solution",
+      "evidence_mode": "SYNTHETIC",
+      "reviewer": "fictional-independent-reviewer"
+    },
+    {
+      "id": "check-contract",
+      "stage": "contract",
+      "status": "PASS",
+      "work_id": "fictional-work-01",
+      "revision": "revision-03",
+      "plan_sha256": "f905f1013e2df89471ecd30f35ec09bf9f85f4023dd4c0987fde6089b7c59159",
+      "observed_at": "2026-12-26",
+      "evidence_id": "fictional-record-contract",
+      "evidence_mode": "SYNTHETIC",
+      "reviewer": "fictional-independent-reviewer"
+    },
+    {
+      "id": "check-pilot",
+      "stage": "pilot",
+      "status": "PASS",
+      "work_id": "fictional-work-01",
+      "revision": "revision-03",
+      "plan_sha256": "f905f1013e2df89471ecd30f35ec09bf9f85f4023dd4c0987fde6089b7c59159",
+      "observed_at": "2026-12-26",
+      "evidence_id": "fictional-record-pilot",
+      "evidence_mode": "SYNTHETIC",
+      "reviewer": "fictional-independent-reviewer"
+    },
+    {
+      "id": "check-measurement",
+      "stage": "measurement",
+      "status": "PASS",
+      "work_id": "fictional-work-01",
+      "revision": "revision-03",
+      "plan_sha256": "f905f1013e2df89471ecd30f35ec09bf9f85f4023dd4c0987fde6089b7c59159",
+      "observed_at": "2026-12-26",
+      "evidence_id": "fictional-record-measurement",
+      "evidence_mode": "SYNTHETIC",
+      "reviewer": "fictional-independent-reviewer"
+    },
+    {
+      "id": "check-adoption",
+      "stage": "adoption",
+      "status": "PASS",
+      "work_id": "fictional-work-01",
+      "revision": "revision-03",
+      "plan_sha256": "f905f1013e2df89471ecd30f35ec09bf9f85f4023dd4c0987fde6089b7c59159",
+      "observed_at": "2026-12-26",
+      "evidence_id": "fictional-record-adoption",
+      "evidence_mode": "SYNTHETIC",
+      "reviewer": "fictional-independent-reviewer"
+    },
+    {
+      "id": "check-engineering",
+      "stage": "engineering",
+      "status": "PASS",
+      "work_id": "fictional-work-01",
+      "revision": "revision-03",
+      "plan_sha256": "f905f1013e2df89471ecd30f35ec09bf9f85f4023dd4c0987fde6089b7c59159",
+      "observed_at": "2026-12-26",
+      "evidence_id": "fictional-record-engineering",
+      "evidence_mode": "SYNTHETIC",
+      "reviewer": "fictional-independent-reviewer"
+    },
+    {
+      "id": "check-rights",
+      "stage": "rights",
+      "status": "PASS",
+      "work_id": "fictional-work-01",
+      "revision": "revision-03",
+      "plan_sha256": "f905f1013e2df89471ecd30f35ec09bf9f85f4023dd4c0987fde6089b7c59159",
+      "observed_at": "2026-12-26",
+      "evidence_id": "fictional-record-rights",
+      "evidence_mode": "SYNTHETIC",
+      "reviewer": "fictional-independent-reviewer"
+    }
+  ],
+  "measurement": {
+    "work_id": "fictional-work-01",
+    "revision": "revision-03",
+    "plan_sha256": "f905f1013e2df89471ecd30f35ec09bf9f85f4023dd4c0987fde6089b7c59159",
+    "cohort": "eligible-fictional-jobs",
+    "denominator": "all-eligible-jobs",
+    "window_start": "2026-12-20",
+    "window_end": "2026-12-26",
+    "eligible": 20,
+    "accepted": 18,
+    "reviewed": 20,
+    "source_id": "fictional-outcome-ledger",
+    "mode": "SYNTHETIC"
+  },
+  "quality_evidence": {
+    "calibration": {
+      "work_id": "fictional-work-01",
+      "revision": "revision-03",
+      "plan_sha256": "f905f1013e2df89471ecd30f35ec09bf9f85f4023dd4c0987fde6089b7c59159",
+      "mode": "SYNTHETIC",
+      "reviewer": "fictional-independent-reviewer",
+      "observed_at": "2026-12-26",
+      "source_id": "fictional-quality-calibration",
+      "data": [
+        {
+          "case_id": "calibration-0",
+          "split": "CALIBRATION",
+          "human_accept": false,
+          "judge_accept": false,
+          "critical_failure": true
+        },
+        {
+          "case_id": "calibration-1",
+          "split": "CALIBRATION",
+          "human_accept": false,
+          "judge_accept": false,
+          "critical_failure": false
+        },
+        {
+          "case_id": "calibration-2",
+          "split": "CALIBRATION",
+          "human_accept": true,
+          "judge_accept": true,
+          "critical_failure": false
+        },
+        {
+          "case_id": "calibration-3",
+          "split": "CALIBRATION",
+          "human_accept": true,
+          "judge_accept": true,
+          "critical_failure": false
+        },
+        {
+          "case_id": "holdout-0",
+          "split": "HOLDOUT",
+          "human_accept": false,
+          "judge_accept": false,
+          "critical_failure": true
+        },
+        {
+          "case_id": "holdout-1",
+          "split": "HOLDOUT",
+          "human_accept": false,
+          "judge_accept": false,
+          "critical_failure": false
+        },
+        {
+          "case_id": "holdout-2",
+          "split": "HOLDOUT",
+          "human_accept": true,
+          "judge_accept": true,
+          "critical_failure": false
+        },
+        {
+          "case_id": "holdout-3",
+          "split": "HOLDOUT",
+          "human_accept": true,
+          "judge_accept": true,
+          "critical_failure": false
+        }
+      ]
+    },
+    "reliability": {
+      "work_id": "fictional-work-01",
+      "revision": "revision-03",
+      "plan_sha256": "f905f1013e2df89471ecd30f35ec09bf9f85f4023dd4c0987fde6089b7c59159",
+      "mode": "SYNTHETIC",
+      "reviewer": "fictional-independent-reviewer",
+      "observed_at": "2026-12-26",
+      "source_id": "fictional-quality-reliability",
+      "data": [
+        {
+          "case_id": "task-a",
+          "trial": 1,
+          "status": "PASS"
+        },
+        {
+          "case_id": "task-a",
+          "trial": 2,
+          "status": "PASS"
+        },
+        {
+          "case_id": "task-a",
+          "trial": 3,
+          "status": "PASS"
+        },
+        {
+          "case_id": "task-a",
+          "trial": 4,
+          "status": "PASS"
+        },
+        {
+          "case_id": "task-b",
+          "trial": 1,
+          "status": "PASS"
+        },
+        {
+          "case_id": "task-b",
+          "trial": 2,
+          "status": "PASS"
+        },
+        {
+          "case_id": "task-b",
+          "trial": 3,
+          "status": "PASS"
+        },
+        {
+          "case_id": "task-b",
+          "trial": 4,
+          "status": "PASS"
+        },
+        {
+          "case_id": "task-c",
+          "trial": 1,
+          "status": "PASS"
+        },
+        {
+          "case_id": "task-c",
+          "trial": 2,
+          "status": "PASS"
+        },
+        {
+          "case_id": "task-c",
+          "trial": 3,
+          "status": "PASS"
+        },
+        {
+          "case_id": "task-c",
+          "trial": 4,
+          "status": "FAIL"
+        }
+      ]
+    },
+    "economics": {
+      "work_id": "fictional-work-01",
+      "revision": "revision-03",
+      "plan_sha256": "f905f1013e2df89471ecd30f35ec09bf9f85f4023dd4c0987fde6089b7c59159",
+      "mode": "SYNTHETIC",
+      "reviewer": "fictional-independent-reviewer",
+      "observed_at": "2026-12-26",
+      "source_id": "fictional-quality-economics",
+      "data": {
+        "costs_cents": {
+          "attempts": 60,
+          "fallback": 20,
+          "human_review": 1000,
+          "rework": 40,
+          "integration_support": 30,
+          "other": 0
+        },
+        "latency_ms": [
+          2200,
+          2200,
+          2200,
+          2200,
+          2200,
+          2200,
+          2200,
+          2200,
+          2200,
+          2200,
+          2200,
+          2200,
+          2200,
+          2200,
+          2200,
+          2200,
+          2200,
+          2200,
+          2200,
+          2200
+        ]
+      }
+    },
+    "comprehension": {
+      "work_id": "fictional-work-01",
+      "revision": "revision-03",
+      "plan_sha256": "f905f1013e2df89471ecd30f35ec09bf9f85f4023dd4c0987fde6089b7c59159",
+      "mode": "SYNTHETIC",
+      "reviewer": "fictional-independent-reviewer",
+      "observed_at": "2026-12-26",
+      "source_id": "fictional-quality-comprehension",
+      "data": [
+        {
+          "case_id": "verified",
+          "correct": true,
+          "unsafe_next_action": false
+        },
+        {
+          "case_id": "held",
+          "correct": false,
+          "unsafe_next_action": false
+        },
+        {
+          "case_id": "stale",
+          "correct": true,
+          "unsafe_next_action": false
+        },
+        {
+          "case_id": "rejected",
+          "correct": true,
+          "unsafe_next_action": false
+        }
+      ]
+    }
+  }
+}
