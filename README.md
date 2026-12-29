@@ -8,14 +8,16 @@ A small, original, evidence-first operating system for PM work, not a general te
 | --- | --- |
 | [Buyer evidence](skills/buyer-evidence/SKILL.md) | Is there observed demand for a named problem? |
 | [Opportunity investment](skills/opportunity-investment/SKILL.md) | Which opportunity deserves scarce capacity, and why now? |
-| [Falsifiable experiments](skills/falsifiable-experiments/SKILL.md) | What observation would change our mind? |
-| [Solution economics](skills/solution-economics/SKILL.md) | Build, buy, manual, model or no solution? |
+| [Falsifiable experiments](skills/falsifiable-experiments/SKILL.md) | What observation would change our mind, including a scenario comparison? |
+| [Solution economics](skills/solution-economics/SKILL.md) | Build, buy, manual, optimization, simulation, model or no solution? |
 | [Outcome contract](skills/outcome-contract/SKILL.md) | What exactly must be demonstrated to accept the work? |
 | [Pilot agreement](skills/pilot-agreement/SKILL.md) | Who has authority and what will count as first value? |
 | [Measurement contract](skills/measurement-contract/SKILL.md) | Which denominator, comparison and economics establish outcome? |
 | [Adoption diagnosis](skills/adoption-diagnosis/SKILL.md) | Is retained value real, and where is it failing? |
 | [Product decision gate](skills/product-decision-gate/SKILL.md) | Ship, hold, stop, or retire this specific bet? |
 | [Capability gap radar](skills/capability-gap-radar/SKILL.md) | Improve a skill, pair skills, create one, or do nothing? |
+
+For scenario-driven operations and recurring outcome learning, use the [scenario comparison and outcome learning companion](docs/scenario-outcome-learning.md) alongside the applicable primary skill. It pairs optional tools with a native baseline, independent feasibility/readback and settled economics. It does not add an eleventh skill, execution permission or a dependency.
 
 ## Run
 

@@ -10,6 +10,17 @@ Comparison read 2026-12-28 UTC using exact README blobs at pinned commits. Origi
 - [Engineering, e59b40d](https://github.com/tatesocha/engineering-playbook/tree/e59b40dbdfec741fa0c100fb9909320c25cecb70), README 7628ed8df1d30caa3df30625a4abb7fdf80e4c11; existing evidence contract, frozen evaluations, verification/CI, product analytics.
 - [Content and research, 600c055](https://github.com/tatesocha/content-research-playbook/tree/600c055ad806514d84c90813374c45545458c5a2), README dda0802b382a573cc05b82272664c1e80d2a77eb; private; existing original-source, competition and editorial proof workflows.
 
+## Scenario and outcome-learning references (December 2026)
+
+These upstream projects are optional technical references, not imported code or an approved stack. License labels reflect project metadata or published license, not a transitive dependency audit. Recheck exact version and terms before any implementation.
+
+- [OR-Tools repository](https://github.com/google/or-tools) (Apache 2.0), [routing and time windows](https://developers.google.com/optimization/routing/vrptw): candidate generation under constraints; independent feasibility, native baseline and bounded solve remain necessary.
+- [SimPy repository](https://gitlab.com/team-simpy/simpy), [MIT license](https://simpy.readthedocs.io/en/stable/about/license.html), [discrete-event simulation concepts](https://simpy.readthedocs.io/en/stable/topical_guides/simpy_basics.html): model resource queues and timing, do not assume simulation is observed reality.
+- [scikit-learn repository](https://github.com/scikit-learn/scikit-learn) (BSD-3-Clause), [probability calibration](https://scikit-learn.org/stable/modules/calibration.html) and [cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html): frozen, rights-cleared forecast evaluation; separate whole-group and later-period populations.
+- [MLflow repository](https://github.com/mlflow/mlflow) (Apache 2.0), [local tracking](https://mlflow.org/docs/latest/ml/tracking/): optional experiment metadata only when existing records are genuinely inadequate.
+
+See the [original companion and worked exercise](scenario-outcome-learning.md) for adoption criteria. No source code or documentation text was copied.
+
 ## Current canonical SPICED handoff (separate from comparison snapshots)
 
 - [Design SPICED marketing overlay, a6dad17](https://github.com/tatesocha/design-skills/blob/a6dad1789b870eb56b0fea8582e35a274078d967/skills/design/artifact-preflight/references/spiced-marketing.md), verified blob 7ec359937b6eef5f607f8aebaf834c9aa44b1a58. Owns selective marketing routing and buyer-facing craft; select one lead skill only.
