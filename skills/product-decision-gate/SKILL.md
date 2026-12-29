@@ -13,6 +13,8 @@ Read exact outcome contract and frozen experiment/measurement record; use offlin
 
 Write one clear decision, strongest contrary evidence, unresolved questions, exact revision, next action with owner and revisit trigger. Reconcile existing record; no duplicate tasks. After deployment, require separate independent readback and observed outcome before claiming success. Synthetic receipt remains synthetic.
 
+For a scenario-based recommendation, check the [scenario packet](../../docs/scenario-outcome-learning.md): exact version, incumbent comparison, independent hard-constraint feasibility, uncertainty and approved scope. Forecast-only or simulated evidence supports a bounded test proposal, never real execution or a claimed observed outcome. Treat a changed input or stale revision as a reason to reopen.
+
 ## Deliverable
 
 Return SHIP/HOLD/STOP recommendation or explicit simulated label, evidence table/unknowns, alternatives, owner/decision receipt, next step and recheck conditions; no action taken.

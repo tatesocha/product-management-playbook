@@ -12,6 +12,8 @@ Read the original documentation and one relevant issue/release before adopting a
 | [Product-on-purpose](https://github.com/product-on-purpose/pm-skills), [Dean Peters](https://github.com/deanpeters/Product-Manager-Skills) | Compare stage/skill outputs; articulate evidence and decision rights; use our original workflows and license-aware reference pointers. |
 | [MCP specification](https://modelcontextprotocol.io/) | Draw client/server/tool boundaries; distinguish permission, action and outcome; use local non-sensitive thought experiment. |
 
+Use the [scenario comparison and outcome learning exercise](scenario-outcome-learning.md) for operational optimization (OR-Tools), discrete-event simulation (SimPy), probabilistic forecast scoring (scikit-learn) and experiment traceability (MLflow). Work the arithmetic and comparator before considering implementations; no package, model or provider install is required.
+
 Weekly light review: select one case, state the original question, predict failure, measure or reason through a bounded example and record one learning in your private learning hub. Read new upstream releases only if they challenge an actual assumption.
 
 ## Targeted exercises after the December 2026 course review
