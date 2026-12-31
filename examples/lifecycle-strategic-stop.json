@@ -1,0 +1,233 @@
+{
+  "checks": [
+    {
+      "evidence_id": "fictional-record-buyer",
+      "evidence_mode": "SYNTHETIC",
+      "id": "check-buyer",
+      "observed_at": "2026-12-26",
+      "plan_sha256": "61682e896366d2a9dd5dc4220c0ca1f33c80e1326ce5fa0b79b081b17c6085dd",
+      "reviewer": "fictional-independent-reviewer",
+      "revision": "fictional-lifecycle-v1",
+      "stage": "buyer",
+      "status": "PASS",
+      "work_id": "fictional-work-01"
+    },
+    {
+      "evidence_id": "fictional-record-investment",
+      "evidence_mode": "SYNTHETIC",
+      "id": "check-investment",
+      "observed_at": "2026-12-26",
+      "plan_sha256": "61682e896366d2a9dd5dc4220c0ca1f33c80e1326ce5fa0b79b081b17c6085dd",
+      "reviewer": "fictional-independent-reviewer",
+      "revision": "fictional-lifecycle-v1",
+      "stage": "investment",
+      "status": "PASS",
+      "work_id": "fictional-work-01"
+    },
+    {
+      "evidence_id": "fictional-record-experiment",
+      "evidence_mode": "SYNTHETIC",
+      "id": "check-experiment",
+      "observed_at": "2026-12-26",
+      "plan_sha256": "61682e896366d2a9dd5dc4220c0ca1f33c80e1326ce5fa0b79b081b17c6085dd",
+      "reviewer": "fictional-independent-reviewer",
+      "revision": "fictional-lifecycle-v1",
+      "stage": "experiment",
+      "status": "PASS",
+      "work_id": "fictional-work-01"
+    },
+    {
+      "evidence_id": "fictional-record-solution",
+      "evidence_mode": "SYNTHETIC",
+      "id": "check-solution",
+      "observed_at": "2026-12-26",
+      "plan_sha256": "61682e896366d2a9dd5dc4220c0ca1f33c80e1326ce5fa0b79b081b17c6085dd",
+      "reviewer": "fictional-independent-reviewer",
+      "revision": "fictional-lifecycle-v1",
+      "stage": "solution",
+      "status": "PASS",
+      "work_id": "fictional-work-01"
+    },
+    {
+      "evidence_id": "fictional-record-contract",
+      "evidence_mode": "SYNTHETIC",
+      "id": "check-contract",
+      "observed_at": "2026-12-26",
+      "plan_sha256": "61682e896366d2a9dd5dc4220c0ca1f33c80e1326ce5fa0b79b081b17c6085dd",
+      "reviewer": "fictional-independent-reviewer",
+      "revision": "fictional-lifecycle-v1",
+      "stage": "contract",
+      "status": "PASS",
+      "work_id": "fictional-work-01"
+    },
+    {
+      "evidence_id": "fictional-record-pilot",
+      "evidence_mode": "SYNTHETIC",
+      "id": "check-pilot",
+      "observed_at": "2026-12-26",
+      "plan_sha256": "61682e896366d2a9dd5dc4220c0ca1f33c80e1326ce5fa0b79b081b17c6085dd",
+      "reviewer": "fictional-independent-reviewer",
+      "revision": "fictional-lifecycle-v1",
+      "stage": "pilot",
+      "status": "PASS",
+      "work_id": "fictional-work-01"
+    },
+    {
+      "evidence_id": "fictional-record-measurement",
+      "evidence_mode": "SYNTHETIC",
+      "id": "check-measurement",
+      "observed_at": "2026-12-26",
+      "plan_sha256": "61682e896366d2a9dd5dc4220c0ca1f33c80e1326ce5fa0b79b081b17c6085dd",
+      "reviewer": "fictional-independent-reviewer",
+      "revision": "fictional-lifecycle-v1",
+      "stage": "measurement",
+      "status": "PASS",
+      "work_id": "fictional-work-01"
+    },
+    {
+      "evidence_id": "fictional-record-adoption",
+      "evidence_mode": "SYNTHETIC",
+      "id": "check-adoption",
+      "observed_at": "2026-12-26",
+      "plan_sha256": "61682e896366d2a9dd5dc4220c0ca1f33c80e1326ce5fa0b79b081b17c6085dd",
+      "reviewer": "fictional-independent-reviewer",
+      "revision": "fictional-lifecycle-v1",
+      "stage": "adoption",
+      "status": "PASS",
+      "work_id": "fictional-work-01"
+    },
+    {
+      "evidence_id": "fictional-record-engineering",
+      "evidence_mode": "SYNTHETIC",
+      "id": "check-engineering",
+      "observed_at": "2026-12-26",
+      "plan_sha256": "61682e896366d2a9dd5dc4220c0ca1f33c80e1326ce5fa0b79b081b17c6085dd",
+      "reviewer": "fictional-independent-reviewer",
+      "revision": "fictional-lifecycle-v1",
+      "stage": "engineering",
+      "status": "PASS",
+      "work_id": "fictional-work-01"
+    },
+    {
+      "evidence_id": "fictional-record-rights",
+      "evidence_mode": "SYNTHETIC",
+      "id": "check-rights",
+      "observed_at": "2026-12-26",
+      "plan_sha256": "61682e896366d2a9dd5dc4220c0ca1f33c80e1326ce5fa0b79b081b17c6085dd",
+      "reviewer": "fictional-independent-reviewer",
+      "revision": "fictional-lifecycle-v1",
+      "stage": "rights",
+      "status": "PASS",
+      "work_id": "fictional-work-01"
+    }
+  ],
+  "decision": "STRATEGIC_STOP",
+  "decision_date": "2026-12-27",
+  "decision_owner": "fictional-operator",
+  "lifecycle_evidence": {
+    "strategic_stop": {
+      "accepted": 4,
+      "cohort": "first-eligible-fictional-buyers",
+      "denominator": "all-eligible-offers",
+      "eligible": 20,
+      "metric": "paid-conversion",
+      "mode": "SYNTHETIC",
+      "observed_at": "2026-12-26",
+      "plan_sha256": "61682e896366d2a9dd5dc4220c0ca1f33c80e1326ce5fa0b79b081b17c6085dd",
+      "reviewed": 20,
+      "reviewer": "fictional-independent-reviewer",
+      "revision": "fictional-lifecycle-v1",
+      "source_id": "fictional-commercial-evidence",
+      "window_end": "2026-12-26",
+      "window_start": "2026-12-20",
+      "work_id": "fictional-work-01"
+    }
+  },
+  "measurement": {
+    "accepted": 18,
+    "cohort": "eligible-fictional-jobs",
+    "denominator": "all-eligible-jobs",
+    "eligible": 20,
+    "mode": "SYNTHETIC",
+    "plan_sha256": "61682e896366d2a9dd5dc4220c0ca1f33c80e1326ce5fa0b79b081b17c6085dd",
+    "reviewed": 20,
+    "revision": "fictional-lifecycle-v1",
+    "source_id": "fictional-outcome-ledger",
+    "window_end": "2026-12-26",
+    "window_start": "2026-12-20",
+    "work_id": "fictional-work-01"
+  },
+  "mode": "SYNTHETIC",
+  "plan": {
+    "baseline": 0.7,
+    "cohort": "eligible-fictional-jobs",
+    "denominator": "all-eligible-jobs",
+    "exclusions": [
+      "nonbillable-example-fixed"
+    ],
+    "lifecycle_contract": {
+      "strategic_stop": {
+        "cohort": "first-eligible-fictional-buyers",
+        "denominator": "all-eligible-offers",
+        "metric": "paid-conversion",
+        "minimum_n": 20,
+        "stop_below": 0.25
+      }
+    },
+    "metric": "verified-closure",
+    "minimum_n": 20,
+    "owner": "fictional-operator",
+    "required_checks": [
+      {
+        "id": "check-buyer",
+        "stage": "buyer"
+      },
+      {
+        "id": "check-investment",
+        "stage": "investment"
+      },
+      {
+        "id": "check-experiment",
+        "stage": "experiment"
+      },
+      {
+        "id": "check-solution",
+        "stage": "solution"
+      },
+      {
+        "id": "check-contract",
+        "stage": "contract"
+      },
+      {
+        "id": "check-pilot",
+        "stage": "pilot"
+      },
+      {
+        "id": "check-measurement",
+        "stage": "measurement"
+      },
+      {
+        "id": "check-adoption",
+        "stage": "adoption"
+      },
+      {
+        "id": "check-engineering",
+        "stage": "engineering"
+      },
+      {
+        "id": "check-rights",
+        "stage": "rights"
+      }
+    ],
+    "reviewer": "fictional-independent-reviewer",
+    "revision": "fictional-lifecycle-v1",
+    "target": 0.85,
+    "unit": "proportion",
+    "valid_until": "2026-12-31",
+    "window_end": "2026-12-26",
+    "window_start": "2026-12-20",
+    "work_id": "fictional-work-01"
+  },
+  "plan_sha256": "61682e896366d2a9dd5dc4220c0ca1f33c80e1326ce5fa0b79b081b17c6085dd",
+  "reviewer": "fictional-independent-reviewer"
+}

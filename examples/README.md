@@ -5,3 +5,5 @@ Read the ten-stage [worked case](worked-case.md) before interpreting the CLI rec
 The [quality exercise](quality-worked-case.md) adds opt-in hypothetical calibration, repeated-run reliability, full outcome economics and comprehension guards; legacy fixtures remain unchanged.
 
 - [Commercial decision cases](commercial-cases.md) — eight fictional worked decisions and one public evidence-boundary case.
+
+- [Strategic non-investment receipt](lifecycle-strategic-stop.json) and [frozen plan digest](lifecycle-strategic-stop.plan.sha256) — fictional, technical outcome passes but the commercial threshold fails; structural recommendation only.
