@@ -38,3 +38,16 @@ Judgmental screening (not measured). Score each candidate 0–3 on decision impa
 | Generic scorecards and workshops | 1 | 1 | 1 | 2 | 5 | Use only if decision warrants, not standalone |
 
 Overlap guard: a new skill must name its separate decision, explain why an existing skill/pair cannot achieve it, cite recurring friction, specify input/output and frozen examples, and identify maintenance owner. Review quarterly for stale routes; retire redundant skills instead of appending indefinitely.
+
+
+## Additive commercial coverage (December 30, 2026)
+
+The above table preserves the original selection. Three distinct decisions are now explicitly owned: product strategy chooses the market and advantage; distribution economics chooses the channel and scale boundary; pricing/packaging chooses the offer and unit. None replaces investment prioritization, demand discovery, delivery-cost evaluation, marketing production or release authority. The capability radar remains a maintenance route, not an obligatory lifecycle stage.
+
+| New decision | Impact | Fit | Evidence | Repeat | Total | Overlap boundary |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Product strategy | 3 | 3 | 3 | 3 | 12 | Research supplies alternatives; investment allocates capacity |
+| Distribution economics | 3 | 3 | 3 | 3 | 12 | Measurement defines metrics; design/content produce campaigns |
+| Pricing and packaging | 3 | 3 | 3 | 3 | 12 | Solution economics supplies cost; finance/engineering own billing |
+
+Scores remain qualitative judgments, not benchmark findings. Each skill contains a fictional example and evidence/disconfirmation boundaries. Revisit the additions when actual routing friction or redundant work is observed; don't expand skill count to compete on breadth.
