@@ -7,6 +7,7 @@ import json
 import math
 import re
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 STAGES = ("buyer", "investment", "experiment", "solution", "contract", "pilot",
@@ -188,11 +189,137 @@ def quality_assess(plan, record, expected, start, end, decision_day, source_ids)
     return holds, metrics
 
 
+
+LIFECYCLE = {"strategic_stop", "retirement"}
+RETIRE_DOMAINS = {"migration", "obligations", "data", "support", "communications", "rollback"}
+RETIRE_REASONS = {"commercial_failure", "replacement", "end_of_service"}
+
+
+def lifecycle_assess(plan, record, expected, start, end, decision_day, source_ids):
+    """Validate opt-in decision evidence without executing or authenticating it."""
+    contract = plan["lifecycle_contract"]
+    evidence = record["lifecycle_evidence"]
+    need(type(contract) is dict and bool(contract) and set(contract) <= LIFECYCLE,
+         "lifecycle contract: unknown or empty requirements")
+    need(type(evidence) is dict and set(evidence) == set(contract),
+         "lifecycle evidence coverage mismatch")
+    holds, metrics = {}, {}
+
+    def fresh(value, label):
+        return start <= day(value, label) <= min(end, decision_day)
+
+    def reserve(value, label):
+        source = ident(value, label)
+        need(source not in source_ids, "lifecycle evidence source reused")
+        source_ids.add(source)
+
+    def envelope(q, names, label):
+        keys(q, "work_id revision plan_sha256 mode reviewer observed_at source_id " + names, label)
+        for k in ("work_id", "revision", "reviewer"):
+            need(q[k] == plan[k], f"{label}: {k} mismatch")
+        need(q["plan_sha256"] == expected and q["mode"] == record["mode"],
+             f"{label}: plan digest or mode mismatch")
+        reserve(q["source_id"], label + " source")
+        return [] if fresh(q["observed_at"], label + " date") else [label + ": evidence out of window"]
+
+    if "strategic_stop" in contract:
+        req = contract["strategic_stop"]
+        keys(req, "metric cohort denominator minimum_n stop_below", "strategic stop contract")
+        for k in ("metric", "cohort", "denominator"):
+            ident(req[k], "commercial " + k)
+        integer(req["minimum_n"], "commercial minimum_n", 1)
+        fraction(req["stop_below"], "commercial stop_below")
+        need(req["stop_below"] > 0, "commercial stop_below must be positive")
+        q = evidence["strategic_stop"]
+        issues = envelope(q, "metric cohort denominator window_start window_end eligible accepted reviewed",
+                          "strategic stop")
+        for k in ("metric", "cohort", "denominator"):
+            need(q[k] == req[k], "commercial binding mismatch: " + k)
+        for k in ("window_start", "window_end"):
+            need(q[k] == plan[k], "commercial window mismatch: " + k)
+        for k in ("eligible", "accepted", "reviewed"):
+            integer(q[k], "commercial " + k)
+        need(q["accepted"] <= q["reviewed"] <= q["eligible"], "commercial counts inconsistent")
+        if q["eligible"] < req["minimum_n"]:
+            issues.append("strategic stop: insufficient commercial denominator")
+        if q["reviewed"] != q["eligible"]:
+            issues.append("strategic stop: incomplete commercial review")
+        proportion = q["accepted"] / q["eligible"] if q["eligible"] else None
+        # Compare exact decimal threshold declared in JSON, not a rounded percentage.
+        below = q["eligible"] > 0 and Fraction(q["accepted"], q["eligible"]) < Fraction(str(req["stop_below"]))
+        failed = not issues and below
+        if not below:
+            issues.append("strategic stop: commercial failure threshold not established")
+        holds["strategic_stop"] = issues
+        metrics["strategic_stop"] = {
+            "metric":req["metric"], "eligible":q["eligible"], "accepted":q["accepted"],
+            "reviewed":q["reviewed"], "stop_below":req["stop_below"],
+            "observed_proportion":proportion, "failure_established":failed}
+
+    if "retirement" in contract:
+        req = contract["retirement"]
+        keys(req, "reason required_domains", "retirement contract")
+        need(type(req["reason"]) is str and req["reason"] in RETIRE_REASONS,
+             "retirement contract: unsupported reason")
+        need(unique_ids(req["required_domains"], "retirement required domains") == RETIRE_DOMAINS,
+             "retirement contract: incomplete domain coverage")
+        if req["reason"] == "commercial_failure":
+            need("strategic_stop" in contract, "commercial retirement requires strategic stop contract")
+        q = evidence["retirement"]
+        issues = envelope(q, "reason authorization domains", "retirement")
+        need(q["reason"] == req["reason"], "retirement reason mismatch")
+        auth = q["authorization"]
+        if auth is None:
+            issues.append("retirement: owner authorization reference missing")
+        else:
+            keys(auth, "owner decision work_id revision plan_sha256 mode recorded_at source_id",
+                 "retirement authorization reference")
+            for k in ("owner", "work_id", "revision"):
+                need(auth[k] == plan[k], f"retirement authorization: {k} mismatch")
+            need(auth["plan_sha256"] == expected and auth["mode"] == record["mode"],
+                 "retirement authorization: plan digest or mode mismatch")
+            need(auth["decision"] == "RETIRE", "retirement authorization: decision mismatch")
+            reserve(auth["source_id"], "retirement authorization source")
+            if day(auth["recorded_at"], "retirement authorization date") != decision_day:
+                issues.append("retirement: authorization reference is not from this decision date")
+        rows = q["domains"]
+        need(type(rows) is list, "retirement domains: expected list")
+        seen, ready = set(), 0
+        for row in rows:
+            keys(row, "domain status evidence_id reviewer observed_at", "retirement domain")
+            domain = ident(row["domain"], "retirement domain")
+            need(domain in RETIRE_DOMAINS and domain not in seen, "retirement domain unknown or duplicated")
+            seen.add(domain)
+            need(row["reviewer"] == plan["reviewer"], "retirement domain reviewer mismatch")
+            need(row["status"] in ("PASS", "HOLD", "FAIL"), "retirement domain invalid status")
+            if row["evidence_id"] is not None:
+                reserve(row["evidence_id"], "retirement domain source")
+            if row["status"] == "PASS":
+                need(row["evidence_id"] is not None, "retirement domain PASS has no evidence reference")
+            current = fresh(row["observed_at"], "retirement domain date")
+            if not current or row["status"] != "PASS":
+                issues.append("retirement: " + domain + " review incomplete or stale")
+            else:
+                ready += 1
+        if seen != RETIRE_DOMAINS:
+            issues.append("retirement: missing review domains")
+        if req["reason"] == "commercial_failure" and not metrics["strategic_stop"]["failure_established"]:
+            issues.append("retirement: commercial failure not established")
+        holds["retirement"] = issues
+        metrics["retirement"] = {"reason":req["reason"], "reviewed_domains":ready,
+                                "required_domains":len(RETIRE_DOMAINS),
+                                "owner_reference_declared":auth is not None,
+                                "review_ready":not issues}
+    return holds, metrics
+
+
 def assess(record, expected):
     quality = type(record) is dict and type(record.get("plan")) is dict and "quality_contract" in record["plan"]
-    keys(record, "plan plan_sha256 mode reviewer decision_owner decision decision_date checks measurement" + (" quality_evidence" if quality else ""), "receipt")
+    lifecycle = type(record) is dict and type(record.get("plan")) is dict and "lifecycle_contract" in record["plan"]
+    additions = (" quality_evidence" if quality else "") + (" lifecycle_evidence" if lifecycle else "")
+    keys(record, "plan plan_sha256 mode reviewer decision_owner decision decision_date checks measurement" + additions, "receipt")
     plan = record["plan"]
-    keys(plan, "work_id revision metric unit cohort denominator window_start window_end valid_until minimum_n baseline target owner reviewer required_checks exclusions" + (" quality_contract" if quality else ""), "plan")
+    keys(plan, "work_id revision metric unit cohort denominator window_start window_end valid_until minimum_n baseline target owner reviewer required_checks exclusions" + (" quality_contract" if quality else "") + (" lifecycle_contract" if lifecycle else ""), "plan")
     need(type(expected) is str and HEX.fullmatch(expected), "expected digest: invalid SHA256")
     need(digest(plan) == expected == record["plan_sha256"], "plan digest mismatch")
     for k in ("work_id", "revision", "metric", "cohort", "denominator", "owner", "reviewer"):
@@ -218,13 +345,15 @@ def assess(record, expected):
     need(set(stages) == set(STAGES) and len(check_ids) == len(set(check_ids)),
          "required checks: missing stage, unknown stage or duplicate ID")
     need(record["mode"] in ("SYNTHETIC", "OBSERVED"), "unknown evidence mode")
-    need(record["decision"] in ("AGREE", "HOLD", "STOP"), "unknown decision")
+    need(record["decision"] in (("AGREE", "HOLD", "STOP", "STRATEGIC_STOP", "RETIRE") if lifecycle else ("AGREE", "HOLD", "STOP")), "unknown decision")
     need(record["decision_owner"] == plan["owner"] and record["reviewer"] == plan["reviewer"],
          "decision owner or reviewer mismatch")
     decision_day = day(record["decision_date"], "decision_date")
     holds = []
+    lifecycle_base_holds = []
     if not end <= decision_day <= expiry:
         holds.append("decision outside frozen review window")
+        lifecycle_base_holds.append(holds[-1])
     rows = record["checks"]
     need(type(rows) is list and len(rows) == len(req), "check coverage mismatch")
     observed_ids = []
@@ -240,6 +369,7 @@ def assess(record, expected):
         date = day(row["observed_at"], "observed_at")
         if not start <= date <= min(end, decision_day):
             holds.append(row["id"] + ": stale, future, or out-of-window evidence")
+            lifecycle_base_holds.append(holds[-1])
         if row["status"] == "PASS" or row["status"] == "FAIL":
             observed_ids.append(ident(row["evidence_id"], "evidence_id"))
         else:
@@ -247,6 +377,8 @@ def assess(record, expected):
                 observed_ids.append(ident(row["evidence_id"], "evidence_id"))
         if row["status"] != "PASS":
             holds.append(row["id"] + ": " + row["status"])
+            if row["status"] == "HOLD":
+                lifecycle_base_holds.append(holds[-1])
     need(len(observed_ids) == len(set(observed_ids)), "duplicate evidence references")
     m = record["measurement"]
     keys(m, "work_id revision plan_sha256 cohort denominator window_start window_end eligible accepted reviewed source_id mode", "measurement")
@@ -260,22 +392,58 @@ def assess(record, expected):
     need(m["accepted"] <= m["reviewed"] <= m["eligible"], "accepted/reviewed/eligible counts inconsistent")
     if m["eligible"] < plan["minimum_n"]:
         holds.append("insufficient eligible denominator")
+        lifecycle_base_holds.append(holds[-1])
     if m["reviewed"] != m["eligible"]:
         holds.append("incomplete eligible review")
+        lifecycle_base_holds.append(holds[-1])
     observed = m["accepted"] / m["eligible"] if m["eligible"] else None
     if observed is None or observed < plan["target"]:
         holds.append("outcome target not established")
     quality_metrics = {}
+    source_ids = set(observed_ids) | {source}
     if quality:
-        quality_holds, quality_metrics = quality_assess(plan, record, expected, start, end, decision_day, set(observed_ids) | {source})
+        quality_holds, quality_metrics = quality_assess(plan, record, expected, start, end, decision_day, source_ids)
         holds.extend(quality_holds)
+        lifecycle_base_holds.extend(quality_holds)
+    lifecycle_holds, lifecycle_metrics = {}, {}
+    if lifecycle:
+        lifecycle_holds, lifecycle_metrics = lifecycle_assess(plan, record, expected, start, end, decision_day, source_ids)
+        # An opt-in commercial result incompatible with shipping is not ignored.
+        # Missing/stale commercial evidence also prevents a positive ship recommendation.
+        if record["decision"] == "AGREE" and "retirement" in lifecycle_metrics:
+            holds.append("retirement review plan is not a release decision")
+        if record["decision"] == "AGREE" and "strategic_stop" in lifecycle_metrics:
+            if lifecycle_metrics["strategic_stop"]["failure_established"]:
+                holds.append("predeclared commercial failure established")
+            elif any(reason != "strategic stop: commercial failure threshold not established"
+                     for reason in lifecycle_holds["strategic_stop"]):
+                holds.append("commercial outcome evidence incomplete")
     if record["decision"] == "HOLD":
         holds.append("named owner hold")
-    if record["decision"] == "STOP":
+    if record["decision"] in ("STRATEGIC_STOP", "RETIRE"):
+        kind = "strategic_stop" if record["decision"] == "STRATEGIC_STOP" else "retirement"
+        specific = lifecycle_holds.get(kind, ["explicit lifecycle contract missing for " + kind])
+        holds.extend(specific)
+        contradictory_owner_reference = (
+            kind == "strategic_stop" and "retirement" in lifecycle_metrics
+            and lifecycle_metrics["retirement"]["owner_reference_declared"])
+        if contradictory_owner_reference:
+            holds.append("retirement authorization reference differs from selected lifecycle decision")
+        if lifecycle_base_holds or specific or contradictory_owner_reference:
+            decision = "HOLD"
+            holds.append("lifecycle decision lacks complete current independent evidence")
+        else:
+            decision = record["decision"]
+            holds.append("explicit owner lifecycle decision supported by supplied references; no execution authorized")
+    elif record["decision"] == "STOP":
         # Recommend a reversible stop only with in-window independent contrary proof.
         failing = any(r["status"] == "FAIL" and start <= day(r["observed_at"], "observed_at") <= min(end, decision_day)
                       for r in rows)
-        if failing and end <= decision_day <= expiry:
+        conflicting_retirement_reference = lifecycle and lifecycle_metrics.get("retirement", {}).get("owner_reference_declared")
+        if conflicting_retirement_reference:
+            decision = "HOLD"
+            holds.append("retirement authorization reference differs from selected operational decision")
+        elif failing and end <= decision_day <= expiry:
             decision = "STOP"
             holds.append("explicit stop supported by independently recorded failure")
         else:
@@ -289,6 +457,8 @@ def assess(record, expected):
             "action": "NONE", "boundary": "structural consistency only; no evidence authenticity, model, customer or deployment verification"}
     if quality:
         result["quality_metrics"] = quality_metrics
+    if lifecycle:
+        result["lifecycle_metrics"] = lifecycle_metrics
     return result
 
 def main():
