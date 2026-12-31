@@ -6,7 +6,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 expected = {"buyer-evidence", "opportunity-investment", "falsifiable-experiments", "solution-economics",
             "outcome-contract", "pilot-agreement", "measurement-contract", "adoption-diagnosis",
-            "product-decision-gate", "capability-gap-radar"}
+            "product-decision-gate", "capability-gap-radar",
+            "product-strategy", "distribution-economics", "pricing-packaging"}
 skills = {p.parent.name: p for p in (ROOT / "skills").glob("*/SKILL.md")}
 assert set(skills) == expected, "skill coverage"
 r = (ROOT / "README.md").read_text()

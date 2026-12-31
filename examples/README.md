@@ -3,3 +3,5 @@ All receipt files are synthetic and immutable fixtures. The positive scenario is
 Read the ten-stage [worked case](worked-case.md) before interpreting the CLI receipt.
 
 The [quality exercise](quality-worked-case.md) adds opt-in hypothetical calibration, repeated-run reliability, full outcome economics and comprehension guards; legacy fixtures remain unchanged.
+
+- [Commercial decision cases](commercial-cases.md) — eight fictional worked decisions and one public evidence-boundary case.
