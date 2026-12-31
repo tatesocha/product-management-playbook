@@ -7,3 +7,4 @@ The [quality exercise](quality-worked-case.md) adds opt-in hypothetical calibrat
 - [Commercial decision cases](commercial-cases.md) — eight fictional worked decisions and one public evidence-boundary case.
 
 - [Strategic non-investment receipt](lifecycle-strategic-stop.json) and [frozen plan digest](lifecycle-strategic-stop.plan.sha256) — fictional, technical outcome passes but the commercial threshold fails; structural recommendation only.
+- [Retirement receipt](lifecycle-retirement.json) and [frozen plan digest](lifecycle-retirement.plan.sha256) — fictional, current commercial failure and six reviewed obligations; action remains NONE.
