@@ -15,6 +15,14 @@ Write one clear decision, strongest contrary evidence, unresolved questions, exa
 
 For a scenario-based recommendation, check the [scenario packet](../../docs/scenario-outcome-learning.md): exact version, incumbent comparison, independent hard-constraint feasibility, uncertainty and approved scope. Forecast-only or simulated evidence supports a bounded test proposal, never real execution or a claimed observed outcome. Treat a changed input or stale revision as a reason to reopen. Require separately labeled modeled opportunity, independently observed contribution and cash/investment implications, and preserve the accepted condition with a scoped recheck trigger.
 
+For recurring decisions, compare the recorded prediction, authorized action, independent observed outcome and settled
+cost (when applicable), keeping missing, held, reopened and rejected cases in the eligible denominator. Route a confirmed
+capability gap first to [capability gap radar](../capability-gap-radar/SKILL.md), then if justified to the shared
+[evidence-gated learning loop](https://github.com/tatesocha/engineering-playbook/blob/main/skills/evidence-gated-learning/SKILL.md): one bounded proposal, frozen
+baseline, untouched evaluation cases and independent promotion. Handoff only scoped evidence IDs and unresolved
+questions to engineering, design or research/content; a corrected skill is not approval of a product decision, deployment,
+publication or training reuse. Record the next falsifiable product hypothesis and recheck trigger in the existing decision record.
+
 ## Deliverable
 
 Return SHIP/HOLD/STOP recommendation or explicit simulated label, evidence table/unknowns, alternatives, owner/decision receipt, next step and recheck conditions; no action taken.
