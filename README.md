@@ -23,6 +23,14 @@ A small, original, evidence-first operating system for PM work, not a general te
 
 [Capability gap radar](skills/capability-gap-radar/SKILL.md) reviews whether to improve, pair, create or leave skills alone. It is not a required customer decision stage.
 
+The shared [evidence-gated learning loop](https://github.com/tatesocha/engineering-playbook/blob/main/skills/evidence-gated-learning/SKILL.md) turns recurring
+verified failure into a bounded candidate change, held-out evaluation and independent promotion, without altering
+decision or release authority. Link product decisions and measured outcomes to the appropriate
+[Engineering Playbook](https://github.com/tatesocha/engineering-playbook),
+[Design Skills](https://github.com/tatesocha/design-skills) or
+[Content & Research Playbook](https://github.com/tatesocha/content-research-playbook) work; verified editorial and
+commercial observations can inform later hypotheses, not authorize outreach or substitute for customer outcome proof.
+
 ## Useful pairings
 
 | Decision | Lead → companion |
